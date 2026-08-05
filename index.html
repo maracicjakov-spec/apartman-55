@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartman 55 | Boutique Stay Rijeka</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>55</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Cinematic page-load curtain -->
+    <div id="pageCurtain" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo-group">
+                <img src="img/img13.jpg" alt="Apartman 55" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-label">Ekskluzivni Smještaj ★★★</span>
+                    <span class="logo-name">Apartman 55</span>
+                </div>
+            </div>
+
+            <div class="nav-links desktop-only">
+                <a href="#o-nama" data-i18n="nav.about">O nama</a>
+                <a href="#galerija" data-i18n="nav.gallery">Galerija</a>
+                <a href="#recenzije" data-i18n="nav.reviews">Recenzije</a>
+                <a href="#lokacija" data-i18n="nav.location">Lokacija</a>
+                <a href="#kontakt" class="btn-nav" data-i18n="nav.book">Rezerviraj</a>
+            </div>
+
+            <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+
+            <button class="menu-toggle mobile-only" id="menuBtn" aria-label="Otvori meni">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu (slide-in panel) -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="mobile-menu-inner">
+            <button class="mobile-close" id="mobileClose"><i data-lucide="x"></i></button>
+            <a href="#o-nama" data-i18n="nav.about">O nama</a>
+            <a href="#galerija" data-i18n="nav.gallery">Galerija</a>
+            <a href="#recenzije" data-i18n="nav.reviews">Recenzije</a>
+            <a href="#lokacija" data-i18n="nav.location">Lokacija</a>
+            <a href="#kontakt" class="mobile-reserve-btn" data-i18n="nav.book-mobile">Rezerviraj odmah</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section id="pocetna" class="hero">
+        <div class="hero-bg" style="background-image: url('img/naslovna.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow" data-i18n="hero.eyebrow">Boutique Stay · Rijeka, Hrvatska</p>
+            <h1 class="hero-title">Apartman 55</h1>
+            <p class="hero-sub" data-i18n="hero.sub">Otkrijte mir i eleganciju u srcu Rijeke.</p>
+            <div class="hero-ctas">
+                <a href="#kontakt" class="btn-gold" data-i18n="hero.cta1">Rezervirajte odmah</a>
+                <a href="#galerija" class="btn-outline" data-i18n="hero.cta2">Pogledaj galeriju</a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint"><span></span></div>
+    </section>
+
+    <!-- About -->
+    <section id="o-nama" class="section">
+        <div class="container grid-2">
+            <div class="img-container reveal reveal-left">
+                <img src="img/img1.jpg" alt="Interijer apartmana" class="about-img" loading="lazy" data-parallax="0.12">
+            </div>
+            <div class="text-content reveal reveal-right">
+                <span class="section-label" data-i18n="about.label">O nama</span>
+                <h2 data-i18n="about.h2">Besprijekoran spoj dizajna i udobnosti</h2>
+                <p data-i18n="about.p1">Apartman 55 nudi besprijekoran spoj modernog dizajna i udobnosti. Svaki detalj interijera pažljivo je osmišljen kako bi vaš boravak bio nezaboravan.</p>
+                <p data-i18n="about.p2">Uživajte u prostranom dnevnom boravku, vrhunski opremljenoj kuhinji i oazi mira u spavaćoj sobi. Lokacija u Bože Starca Jurićeva 55 pruža vam miran odmor uz brzu poveznicu s centrom.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-num">55</span>
+                        <span class="stat-label" data-i18n="about.stat1">m² prostora</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">4</span>
+                        <span class="stat-label" data-i18n="about.stat2">gosta max.</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">4.9★</span>
+                        <span class="stat-label" data-i18n="about.stat3">prosječna ocjena</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section bg-dark reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-label" data-i18n="features.label">Prednosti</span>
+                <h2 class="white" data-i18n="features.h2">Zašto odabrati Apartman 55?</h2>
+            </div>
+            <div class="features-grid reveal-child">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="car"></i></div>
+                    <h4 data-i18n="feat1.h4">Privatni parking</h4>
+                    <p data-i18n="feat1.p">Osigurano parking mjesto ispred apartmana — bez stresa pri dolasku.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="wifi"></i></div>
+                    <h4 data-i18n="feat2.h4">Brzi Wi-Fi</h4>
+                    <p data-i18n="feat2.p">Gigabitna veza za nesmetan rad ili streaming tokom cijelog boravka.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="utensils"></i></div>
+                    <h4 data-i18n="feat3.h4">Opremljena kuhinja</h4>
+                    <p data-i18n="feat3.p">Potpuno opremljena kuhinja za pripremu obroka po vlastitoj želji.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="volume-x"></i></div>
+                    <h4 data-i18n="feat4.h4">Mirna lokacija</h4>
+                    <p data-i18n="feat4.p">Tiha ulica daleko od gradske buke — savršeno za odmor i opuštanje.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="map-pin"></i></div>
+                    <h4 data-i18n="feat5.h4">Blizu centra Rijeke</h4>
+                    <p data-i18n="feat5.p">Samo nekoliko minuta hoda do Korza, restorana i kulturnih sadržaja.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="key"></i></div>
+                    <h4 data-i18n="feat6.h4">Self check-in</h4>
+                    <p data-i18n="feat6.p">Fleksibilan dolazak u bilo koje doba — pristup bez čekanja.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="galerija" class="section reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-label" data-i18n="gallery.label">Galerija</span>
+                <h2 data-i18n="gallery.h2">Istražite svaki kutak</h2>
+            </div>
+            <div class="gallery-masonry">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <img src="img/hero.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="img/img1.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="img/img2.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="img/img3.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="img/img4.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(5)">
+                    <img src="img/img5.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="img/img6.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(7)">
+                    <img src="img/img7.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(8)">
+                    <img src="img/img8.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(9)">
+                    <img src="img/img9.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(10)">
+                    <img src="img/img11.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(11)">
+                    <img src="img/img12.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(12)">
+                    <img src="img/img10.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(13)">
+                    <img src="img/img13.jpg" alt="Apartman 55" loading="lazy">
+                    <div class="gallery-overlay"><i data-lucide="zoom-in"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="recenzije" class="section bg-cream reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-label" data-i18n="reviews.label">Recenzije</span>
+                <h2 data-i18n="reviews.h2">Što kažu naši gosti</h2>
+            </div>
+            <div class="reviews-grid reveal-child">
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text" data-i18n="review1.text">"Prostran, lijep apartman, dobro opremljen i udoban. Vlasnici su vrlo uslužni i gostoljubivi."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">S</div>
+                        <div>
+                            <span class="reviewer-name">Sviatlana</span>
+                            <span class="reviewer-origin" data-i18n="review1.origin">Bjelorusija</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card featured">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text" data-i18n="review2.text">"To je bilo jedno od mojih najboljih iskustava. Domaćin je bio vrlo ljubazan i uvijek dostupan za sva pitanja."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">H</div>
+                        <div>
+                            <span class="reviewer-name">Haniye</span>
+                            <span class="reviewer-origin" data-i18n="review2.origin">Njemačka</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text" data-i18n="review3.text">"Pružilo nam je savršeno opuštanje, a ujedno i izvrsne mogućnosti za zabavu."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">L</div>
+                        <div>
+                            <span class="reviewer-name">Laciologus</span>
+                            <span class="reviewer-origin" data-i18n="review3.origin">Mađarska</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reviews-footer">
+                <div class="rating-badge">
+                    <span class="rating-num">4.9</span>
+                    <div>
+                        <span class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                        <span class="rating-source" data-i18n="rating.source">Booking.com · 48 recenzija</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section id="lokacija" class="section">
+        <div class="container grid-2">
+            <div class="reveal reveal-left">
+                <span class="section-label" data-i18n="loc.label">Lokacija</span>
+                <h2 data-i18n="loc.h2">U srcu Rijeke</h2>
+                <p class="location-desc" data-i18n="loc.desc">Smješteni na mirnoj adresi Ul. Bože Starca Jurićeva 55, Rijeka — u tišini gradske četvrti, a svega nekoliko minuta od Korza i svih sadržaja koje Rijeka nudi.</p>
+                <div class="amenities-grid">
+                    <div class="amenity"><i data-lucide="wifi" class="amenity-icon"></i> <span data-i18n="amen.wifi">Brzi Wi-Fi</span></div>
+                    <div class="amenity"><i data-lucide="car" class="amenity-icon"></i> <span data-i18n="amen.parking">Privatni parking</span></div>
+                    <div class="amenity"><i data-lucide="wind" class="amenity-icon"></i> <span data-i18n="amen.ac">Klima uređaj</span></div>
+                    <div class="amenity"><i data-lucide="tv" class="amenity-icon"></i> <span data-i18n="amen.tv">Smart TV</span></div>
+                    <div class="amenity"><i data-lucide="coffee" class="amenity-icon"></i> <span data-i18n="amen.coffee">Aparat za kavu</span></div>
+                    <div class="amenity"><i data-lucide="sun" class="amenity-icon"></i> <span data-i18n="amen.terrace">Prostrana terasa</span></div>
+                </div>
+                <a href="https://maps.google.com/?q=Ul.+Bo%C5%BEe+Starca+Juri%C4%87eva+55,+51000+Rijeka" target="_blank" rel="noopener" class="map-cta">
+                    <i data-lucide="map-pin"></i>
+                    <span data-i18n="loc.map-cta">Otvori u Google Mapsu</span>
+                    <i data-lucide="external-link"></i>
+                </a>
+            </div>
+            <div class="map-embed reveal reveal-right">
+                <iframe
+                    src="https://maps.google.com/maps?q=Ul.+Bo%C5%BEe+Starca+Juri%C4%87eva+55,+51000+Rijeka&output=embed"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="Lokacija Apartmana 55">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Okolica -->
+    <section id="okolica" class="section bg-cream reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-label" data-i18n="okolica.label">Lokacija</span>
+                <h2 data-i18n="okolica.h2">Okolica apartmana</h2>
+            </div>
+
+            <div class="okolica-actions">
+                <a href="#kontakt" class="okolica-action-btn">
+                    <i data-lucide="calendar-search"></i>
+                    <span data-i18n="okolica.btn1">Pronađi raspoložive datume</span>
+                </a>
+                <a href="https://maps.google.com/?q=Ul.+Bo%C5%BEe+Starca+Juri%C4%87eva+55,+51000+Rijeka" target="_blank" rel="noopener" class="okolica-action-btn okolica-action-btn--outline">
+                    <i data-lucide="map-pin"></i>
+                    <span data-i18n="okolica.btn2">Dobra lokacija – prikaži kartu</span>
+                </a>
+            </div>
+
+            <h3 class="okolica-subtitle" data-i18n="okolica.subtitle">Što je u blizini</h3>
+
+            <div class="okolica-grid reveal-child">
+
+                <div class="okolica-category">
+                    <div class="okolica-cat-header">
+                        <i data-lucide="landmark"></i>
+                        <span data-i18n="cat.landmarks">Znamenitosti</span>
+                    </div>
+                    <ul class="okolica-list">
+                        <li><span class="okolica-name">Spomenik Borcima 1941&ndash;1945</span><span class="okolica-dist">850 m</span></li>
+                        <li><span class="okolica-name">Crekvina</span><span class="okolica-dist">4,2 km</span></li>
+                        <li><span class="okolica-name">Kapucinska crkva Lurdske Gospe</span><span class="okolica-dist">5 km</span></li>
+                        <li><span class="okolica-name">Pomorski i povijesni muzej Hrv. primorja</span><span class="okolica-dist">5 km</span></li>
+                        <li><span class="okolica-name">Gradski Toranj</span><span class="okolica-dist">5 km</span></li>
+                        <li><span class="okolica-name">Crkva svetog Vida</span><span class="okolica-dist">6 km</span></li>
+                        <li><span class="okolica-name">Crkva Gospe Trsatske</span><span class="okolica-dist">7 km</span></li>
+                        <li><span class="okolica-name">Trsatska gradina</span><span class="okolica-dist">7 km</span></li>
+                        <li><span class="okolica-name">Park Angiolina</span><span class="okolica-dist">9 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="okolica-category">
+                    <div class="okolica-cat-header">
+                        <i data-lucide="utensils"></i>
+                        <span data-i18n="cat.restaurants">Restorani i kafići</span>
+                    </div>
+                    <ul class="okolica-list">
+                        <li><span class="okolica-badge">Kafić</span><span class="okolica-name">Caffe Bar Kocka</span><span class="okolica-dist">400 m</span></li>
+                        <li><span class="okolica-badge">Restoran</span><span class="okolica-name">Konoba Ugor</span><span class="okolica-dist">550 m</span></li>
+                        <li><span class="okolica-badge">Restoran</span><span class="okolica-name">Morčić</span><span class="okolica-dist">700 m</span></li>
+                    </ul>
+                </div>
+
+                <div class="okolica-category">
+                    <div class="okolica-cat-header">
+                        <i data-lucide="star"></i>
+                        <span data-i18n="cat.attractions">Najpopularnije atrakcije</span>
+                    </div>
+                    <ul class="okolica-list">
+                        <li><span class="okolica-name">Villa Angiolina</span><span class="okolica-dist">9 km</span></li>
+                        <li><span class="okolica-name">Djevojka s galebom</span><span class="okolica-dist">9 km</span></li>
+                        <li><span class="okolica-name">Stari grad u Lovranu</span><span class="okolica-dist">17 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="okolica-category">
+                    <div class="okolica-cat-header">
+                        <i data-lucide="waves"></i>
+                        <span data-i18n="cat.beaches">Plaže u okolici</span>
+                    </div>
+                    <ul class="okolica-list">
+                        <li><span class="okolica-name">Plaža Kantrida</span><span class="okolica-dist">2,3 km</span></li>
+                        <li><span class="okolica-name">Plaža Fiumana</span><span class="okolica-dist">2,6 km</span></li>
+                        <li><span class="okolica-name">Plaža Vila Nora</span><span class="okolica-dist">2,7 km</span></li>
+                        <li><span class="okolica-name">Dječja plaža &ndash; Bolnica Kantrida</span><span class="okolica-dist">2,9 km</span></li>
+                        <li><span class="okolica-name">Plaža Bivio</span><span class="okolica-dist">3,5 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="okolica-category">
+                    <div class="okolica-cat-header">
+                        <i data-lucide="train"></i>
+                        <span data-i18n="cat.transport">Javni prijevoz</span>
+                    </div>
+                    <ul class="okolica-list">
+                        <li><span class="okolica-badge">Vlak</span><span class="okolica-name">Krnjevo</span><span class="okolica-dist">2,5 km</span></li>
+                        <li><span class="okolica-badge">Vlak</span><span class="okolica-name">Rijeka</span><span class="okolica-dist">4,8 km</span></li>
+                        <li><span class="okolica-badge">Autobus</span><span class="okolica-name">Autobusni kolodvor Opatija</span><span class="okolica-dist">9 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="okolica-category">
+                    <div class="okolica-cat-header">
+                        <i data-lucide="plane"></i>
+                        <span data-i18n="cat.airports">Najbliže zračne luke</span>
+                    </div>
+                    <ul class="okolica-list">
+                        <li><span class="okolica-name">Zračna luka Rijeka</span><span class="okolica-dist">30 km</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability -->
+    <section id="dostupnost" class="section availability-section reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-label" data-i18n="availability.label">Dostupnost</span>
+                <h2 data-i18n="availability.h2">Kalendar dostupnosti</h2>
+            </div>
+
+            <div class="availability-shell reveal-child" aria-label="Kalendar dostupnosti">
+                <div class="availability-calendar">
+                    <div class="availability-nav">
+                        <button type="button" class="availability-nav-btn" id="availabilityPrev" aria-label="Prethodni mjesec">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <div class="availability-title" id="availabilityMonth" aria-live="polite"></div>
+                        <button type="button" class="availability-nav-btn" id="availabilityNext" aria-label="Sljedeći mjesec">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="availability-weekdays" aria-hidden="true">
+                        <span data-i18n="availability.mon">Pon</span>
+                        <span data-i18n="availability.tue">Uto</span>
+                        <span data-i18n="availability.wed">Sri</span>
+                        <span data-i18n="availability.thu">Čet</span>
+                        <span data-i18n="availability.fri">Pet</span>
+                        <span data-i18n="availability.sat">Sub</span>
+                        <span data-i18n="availability.sun">Ned</span>
+                    </div>
+
+                    <div class="availability-grid" id="availabilityGrid" role="grid" aria-label="Kalendar dostupnosti"></div>
+                </div>
+
+                <div class="availability-side">
+                    <div class="availability-legend">
+                        <span><i class="legend-dot legend-dot-free"></i><span data-i18n="availability.available">Dostupno</span></span>
+                        <span><i class="legend-dot legend-dot-occupied"></i><span data-i18n="availability.occupied">Zauzeto</span></span>
+                        <span><i class="legend-dot legend-dot-today"></i><span data-i18n="availability.today">Danas</span></span>
+                    </div>
+                    <p class="availability-note" id="availabilityStatus" data-i18n="availability.loading">Učitavanje dostupnosti...</p>
+                    <a href="#kontakt" class="availability-cta" data-i18n="availability.inquiry">Pošalji upit</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Booking -->
+    <section id="kontakt" class="section bg-dark reveal">
+        <div class="container">
+            <div class="booking-card">
+                <div class="booking-header">
+                    <span class="section-label" data-i18n="contact.label">Rezervacija</span>
+                    <h2 class="white" data-i18n="contact.h2">Planirate boravak?</h2>
+                    <p class="booking-sub" data-i18n="contact.sub">Odaberite željene datume i rezervirajte direktno ili nas kontaktirajte za personaliziranu ponudu.</p>
+                </div>
+                <div class="booking-actions">
+                    <a href="https://www.booking.com/hotel/hr/apartman-55.hr.html?aid=356980&label=gog235jc-10CAsoZUILYXBhcnRtYW4tNTVIJFgDaGWIAQGYATO4ARfIAQzYAQPoAQH4AQGIAgGoAgG4Apr_s88GwAIB0gIkYWVmMGYxMTgtYTk0Mi00Y2JhLWFmNWQtYmRkOTg5ZDUzZjU22AIB4AIB&sid=4172fbc46ccfca0fe8ee6f0603841e77&age=0&checkin=2026-06-01&checkout=2026-06-06&dest_id=-94414&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&soh=1&sr_order=popularity&srepoch=1777139616&srpvid=ffd57dce98900bdc&type=total&ucfs=1&#no_availability_msg" target="_blank" rel="noopener" class="btn-booking">
+                        <i data-lucide="calendar"></i>
+                        <span data-i18n="contact.book">Rezerviraj preko Booking.com</span>
+                    </a>
+                    <div class="booking-secondary">
+                        <a href="mailto:jasnaisinisa@gmail.com" class="btn-secondary-action">
+                            <i data-lucide="mail"></i>
+                            <span data-i18n="contact.email">Pošalji upit</span>
+                        </a>
+                        <a href="tel:+385913862703" class="btn-secondary-action">
+                            <i data-lucide="phone"></i>
+                            <span data-i18n="contact.phone">Nazovi odmah</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="booking-contact">
+                    <a href="tel:+385913862703" class="contact-line">
+                        <i data-lucide="phone"></i>
+                        +385 91 3862 703
+                    </a>
+                    <span class="contact-divider">&middot;</span>
+                    <a href="mailto:jasnaisinisa@gmail.com" class="contact-line">
+                        <i data-lucide="mail"></i>
+                        jasnaisinisa@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="img/img7.jpg" alt="Apartman 55" class="footer-logo-img">
+                <span class="footer-name">Apartman 55</span>
+            </div>
+            <p class="footer-address">Ul. Bože Starca Jurićeva 55 &middot; 51000 Rijeka &middot; Hrvatska</p>
+            <p class="footer-copy" data-i18n="footer.copy">© 2024 Apartman 55 Rijeka. Sva prava pridržana.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();">
+            <i data-lucide="x"></i>
+        </button>
+        <button class="lightbox-prev" onclick="event.stopPropagation(); lightboxNav(-1);">
+            <i data-lucide="chevron-left"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Galerija" onclick="event.stopPropagation()">
+        <button class="lightbox-next" onclick="event.stopPropagation(); lightboxNav(1);">
+            <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="lightbox-counter" id="lightboxCounter" onclick="event.stopPropagation()">1 / 6</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="script_final.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
