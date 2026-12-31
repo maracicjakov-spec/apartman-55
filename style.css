@@ -568,6 +568,12 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
 }
 
 /* ─── Location ──────────────────────────────────────────────── */
+.location-center { max-width: 760px; margin: 0 auto; text-align: center; }
+.location-center .location-desc { max-width: 620px; margin-left: auto; margin-right: auto; }
+.location-center .amenities-grid {
+    grid-template-columns: repeat(3, auto);
+    justify-content: center; gap: 20px 44px;
+}
 .location-desc {
     color: var(--muted); font-size: 15px; line-height: 1.9;
     margin-bottom: 38px; font-weight: 300;
@@ -588,190 +594,6 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
 }
 .map-cta:hover { border-color: var(--gold); gap: 13px; }
 .map-cta svg { width: 14px; height: 14px; stroke-width: 2; }
-
-.map-embed {
-    border-radius: 2px; overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.11);
-    border: 1px solid rgba(0,0,0,0.06);
-}
-.map-embed iframe { display: block; }
-
-/* ─── Availability Calendar ────────────────────────────────── */
-.availability-section {
-    background:
-        linear-gradient(180deg, rgba(250,248,244,0.96), rgba(245,240,232,0.98));
-}
-.availability-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 28px;
-    align-items: stretch;
-}
-.availability-calendar,
-.availability-side {
-    background: rgba(255,255,255,0.78);
-    border: 1px solid rgba(201,169,110,0.24);
-    border-radius: 8px;
-    box-shadow: 0 24px 72px rgba(13,13,13,0.08);
-}
-.availability-calendar {
-    padding: 30px;
-}
-.availability-side {
-    padding: 30px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 28px;
-}
-.availability-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 26px;
-}
-.availability-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 34px;
-    color: var(--dark);
-    text-align: center;
-    line-height: 1.1;
-}
-.availability-nav-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--dark-2);
-    color: var(--gold);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.28s ease, color 0.28s ease, translate 0.28s ease, scale 0.28s ease;
-    flex-shrink: 0;
-}
-.availability-nav-btn:hover {
-    background: var(--gold);
-    color: var(--dark);
-    translate: 0 -2px;
-}
-.availability-nav-btn svg { width: 18px; height: 18px; stroke-width: 1.8; }
-.availability-weekdays,
-.availability-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 8px;
-}
-.availability-weekdays {
-    margin-bottom: 10px;
-    color: rgba(13,13,13,0.42);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-weight: 700;
-    text-align: center;
-}
-.availability-day,
-.availability-empty {
-    aspect-ratio: 1;
-    min-width: 0;
-}
-.availability-day {
-    border-radius: 8px;
-    background: rgba(250,248,244,0.9);
-    border: 1px solid rgba(13,13,13,0.06);
-    color: var(--dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: default;
-    position: relative;
-    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-}
-.availability-day:not(.availability-past):not(.availability-occupied):hover {
-    border-color: rgba(201,169,110,0.45);
-    box-shadow: 0 8px 24px rgba(201,169,110,0.14);
-    transform: translateY(-2px);
-}
-/* soft cascade each time the month renders */
-@keyframes availabilityDayIn {
-    from { opacity: 0; transform: translateY(16px) scale(0.88); }
-}
-.availability-day { animation: availabilityDayIn 0.6s var(--ease-out) backwards; }
-.availability-day:nth-child(7n+2) { animation-delay: 0.05s; }
-.availability-day:nth-child(7n+3) { animation-delay: 0.10s; }
-.availability-day:nth-child(7n+4) { animation-delay: 0.15s; }
-.availability-day:nth-child(7n+5) { animation-delay: 0.20s; }
-.availability-day:nth-child(7n+6) { animation-delay: 0.25s; }
-.availability-day:nth-child(7n)   { animation-delay: 0.30s; }
-.availability-nav-btn:active { scale: 0.92; }
-.availability-occupied {
-    background: #B94134;
-    border-color: #B94134;
-    color: white;
-}
-.availability-past:not(.availability-occupied) {
-    color: rgba(13,13,13,0.25);
-    background: rgba(13,13,13,0.035);
-}
-.availability-today {
-    border-color: var(--gold);
-    box-shadow: inset 0 0 0 2px rgba(201,169,110,0.42);
-    font-weight: 700;
-}
-.availability-legend {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    color: var(--muted);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.13em;
-    font-weight: 600;
-}
-.availability-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-}
-.legend-dot {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
-}
-.legend-dot-free { background: var(--cream-light); border: 1px solid rgba(13,13,13,0.15); }
-.legend-dot-occupied { background: #B94134; }
-.legend-dot-today { background: var(--gold); }
-.availability-note {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    font-weight: 300;
-}
-.availability-cta {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--gold);
-    color: var(--dark);
-    padding: 17px 28px;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-weight: 700;
-    border-radius: 4px;
-    transition: background 0.34s ease, translate 0.34s ease, box-shadow 0.34s ease;
-    box-shadow: 0 8px 28px rgba(201,169,110,0.26);
-}
-.availability-cta:hover {
-    background: var(--gold-light);
-    translate: 0 -3px;
-    box-shadow: 0 16px 46px rgba(201,169,110,0.34);
-}
 
 /* ─── Booking / Contact ─────────────────────────────────────── */
 .booking-card { max-width: 740px; margin: 0 auto; text-align: center; }
@@ -806,42 +628,14 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
 }
 .btn-booking svg { width: 16px; height: 16px; stroke-width: 2; }
 
-.booking-secondary { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.btn-secondary-action {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.72);
-    padding: 14px 28px; font-size: 10px; text-transform: uppercase;
-    letter-spacing: 0.15em; font-weight: 600; border-radius: 2px;
-    transition: all 0.3s;
-    display: inline-flex; align-items: center; gap: 8px;
-}
-.btn-secondary-action:hover {
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.3); color: white;
-}
-.btn-secondary-action svg { width: 14px; height: 14px; stroke-width: 2; }
-
-.booking-contact {
-    display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap;
-    padding-top: 38px; border-top: 1px solid rgba(255,255,255,0.07);
-}
-.contact-line {
-    display: flex; align-items: center; gap: 8px;
-    color: rgba(255,255,255,0.45); font-size: 12px; font-weight: 500;
-    transition: color 0.25s;
-}
-.contact-line:hover { color: var(--gold); }
-.contact-line svg { width: 14px; height: 14px; stroke-width: 2; }
-.contact-divider { color: rgba(255,255,255,0.18); font-size: 20px; }
 
 /* ─── Microinteractions ─────────────────────────────────────── */
 /* gold sheen sweep across solid gold CTAs */
-.btn-gold, .btn-nav, .btn-booking, .availability-cta, .mobile-reserve-btn,
+.btn-gold, .btn-nav, .btn-booking, .mobile-reserve-btn,
 .okolica-action-btn:not(.okolica-action-btn--outline) {
     position: relative; overflow: hidden;
 }
-.btn-gold::after, .btn-nav::after, .btn-booking::after, .availability-cta::after,
+.btn-gold::after, .btn-nav::after, .btn-booking::after,
 .mobile-reserve-btn::after,
 .okolica-action-btn:not(.okolica-action-btn--outline)::after {
     content: '';
@@ -853,13 +647,13 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
 }
 /* transition only on hover-in, so the sheen snaps back invisibly on leave */
 .btn-gold:hover::after, .btn-nav:hover::after, .btn-booking:hover::after,
-.availability-cta:hover::after, .mobile-reserve-btn:hover::after,
+.mobile-reserve-btn:hover::after,
 .okolica-action-btn:not(.okolica-action-btn--outline):hover::after {
     transform: translateX(320%) skewX(-20deg);
     transition: transform 0.85s ease;
 }
 .btn-gold:active, .btn-outline:active, .btn-booking:active,
-.availability-cta:active, .okolica-action-btn:active, .btn-secondary-action:active {
+.okolica-action-btn:active {
     translate: 0 -1px;
     scale: 0.985;
 }
@@ -931,6 +725,12 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
 .footer-logo-img { width: 36px; height: 36px; object-fit: cover; border-radius: 2px; }
 .footer-name  { font-family: 'Cormorant Garamond', serif; font-size: 20px; letter-spacing: 0.11em; }
 .footer-address { font-size: 11px; opacity: 0.38; letter-spacing: 0.1em; }
+.footer-legal {
+    font-size: 11px; letter-spacing: 0.1em; color: var(--muted);
+    text-decoration: none; border-bottom: 1px solid var(--border);
+    padding-bottom: 2px; transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.footer-legal:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .footer-copy  { font-size: 10px; text-transform: uppercase; letter-spacing: 0.32em; opacity: 0.28; }
 
 /* ─── Responsive ────────────────────────────────────────────── */
@@ -942,8 +742,6 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
     .grid-2 { gap: 60px; }
     .features-grid { grid-template-columns: repeat(2, 1fr); }
     .okolica-grid { grid-template-columns: repeat(2, 1fr); }
-    .availability-shell { grid-template-columns: 1fr; }
-    .availability-side { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
 @media (max-width: 900px) {
@@ -987,17 +785,10 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
 
     .price-num { font-size: 58px; }
     .btn-booking { padding: 18px 32px; font-size: 10px; }
-    .booking-secondary { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
-    .btn-secondary-action { justify-content: center; }
-    .availability-calendar { padding: 22px; }
-    .availability-side { flex-direction: column; align-items: stretch; }
-    .availability-title { font-size: 28px; }
-    .availability-weekdays,
-    .availability-grid { gap: 6px; }
-    .availability-day { border-radius: 6px; font-size: 12px; }
 
     .lightbox { padding: 16px; }
     .amenities-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .location-center .amenities-grid { grid-template-columns: repeat(2, auto); gap: 16px 28px; }
 
     .rating-badge { padding: 18px 32px; gap: 16px; }
     .rating-num { font-size: 44px; }
@@ -1022,14 +813,7 @@ nav:not(.scrolled) .lang-toggle:hover { background: rgba(255,255,255,0.15); colo
     .about-stats { flex-direction: column; gap: 20px; }
     .reviews-grid { max-width: 100%; }
     .amenities-grid { grid-template-columns: 1fr; }
-    .availability-calendar,
-    .availability-side { padding: 18px; }
-    .availability-nav { gap: 10px; }
-    .availability-nav-btn { width: 38px; height: 38px; }
-    .availability-title { font-size: 24px; }
-    .availability-weekdays { font-size: 9px; letter-spacing: 0.08em; }
-    .availability-day { font-size: 11px; }
-    .availability-legend { font-size: 10px; letter-spacing: 0.1em; }
+    .location-center .amenities-grid { gap: 16px 20px; }
 }
 
 /* ─── Reduced Motion ────────────────────────────────────────── */

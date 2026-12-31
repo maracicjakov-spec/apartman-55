@@ -163,28 +163,10 @@ const translations = {
         'cat.beaches':    'Plaže u okolici',
         'cat.transport':  'Javni prijevoz',
         'cat.airports':   'Najbliže zračne luke',
-        'availability.label':'Dostupnost',
-        'availability.h2': 'Kalendar dostupnosti',
-        'availability.mon':'Pon',
-        'availability.tue':'Uto',
-        'availability.wed':'Sri',
-        'availability.thu':'Čet',
-        'availability.fri':'Pet',
-        'availability.sat':'Sub',
-        'availability.sun':'Ned',
-        'availability.available':'Dostupno',
-        'availability.occupied':'Zauzeto',
-        'availability.today':'Danas',
-        'availability.loading':'Učitavanje dostupnosti...',
-        'availability.ready':'Kalendar se automatski osvježava nakon promjene rezervacija.',
-        'availability.error':'Dostupnost trenutno nije moguće učitati.',
-        'availability.inquiry':'Pošalji upit',
         'contact.label':  'Rezervacija',
         'contact.h2':     'Planirate boravak?',
-        'contact.sub':    'Odaberite željene datume i rezervirajte direktno ili nas kontaktirajte za personaliziranu ponudu.',
+        'contact.sub':    'Odaberite željene datume i rezervirajte svoj boravak putem Booking.com-a.',
         'contact.book':   'Rezerviraj preko Booking.com',
-        'contact.email':  'Pošalji upit',
-        'contact.phone':  'Nazovi odmah',
         'footer.copy':    '© 2024 Apartman 55 Rijeka. Sva prava pridržana.',
     },
     en: {
@@ -251,28 +233,10 @@ const translations = {
         'cat.beaches':    'Nearby beaches',
         'cat.transport':  'Public transport',
         'cat.airports':   'Nearest airports',
-        'availability.label':'Availability',
-        'availability.h2': 'Availability calendar',
-        'availability.mon':'Mon',
-        'availability.tue':'Tue',
-        'availability.wed':'Wed',
-        'availability.thu':'Thu',
-        'availability.fri':'Fri',
-        'availability.sat':'Sat',
-        'availability.sun':'Sun',
-        'availability.available':'Available',
-        'availability.occupied':'Occupied',
-        'availability.today':'Today',
-        'availability.loading':'Loading availability...',
-        'availability.ready':'The calendar updates automatically when bookings change.',
-        'availability.error':'Availability cannot be loaded right now.',
-        'availability.inquiry':'Send inquiry',
         'contact.label':  'Reservation',
         'contact.h2':     'Planning a stay?',
-        'contact.sub':    'Choose your preferred dates and book directly, or contact us for a personalised offer.',
+        'contact.sub':    'Choose your preferred dates and book your stay via Booking.com.',
         'contact.book':   'Book via Booking.com',
-        'contact.email':  'Send enquiry',
-        'contact.phone':  'Call now',
         'footer.copy':    '© 2024 Apartman 55 Rijeka. All rights reserved.',
     }
 };
@@ -288,7 +252,6 @@ function applyLanguage(lang) {
     document.documentElement.lang = lang;
     const btn = document.getElementById('langToggle');
     if (btn) btn.textContent = lang === 'hr' ? 'EN' : 'HR';
-    if (typeof refreshAvailabilityLanguage === 'function') refreshAvailabilityLanguage();
 }
 
 function toggleLanguage() {
@@ -297,196 +260,6 @@ function toggleLanguage() {
 }
 
 document.getElementById('langToggle').addEventListener('click', toggleLanguage);
-
-// ─── Public Availability Calendar ────────────────────────────
-const APARTMAN55_SUPABASE_URL = 'https://dkjirnwwcstinzxphcey.supabase.co';
-const APARTMAN55_SUPABASE_KEY = 'sb_publishable_kxa2FZO01JQao7gV16OnGw_rxuNaUfm';
-
-const availabilityMonthNames = {
-    hr: [
-        'siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj',
-        'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'
-    ],
-    en: [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
-    ]
-};
-
-const availabilityMonthNamesGenitive = [
-    'siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja',
-    'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'
-];
-
-let availabilityBookings = [];
-let availabilityStatusKey = 'availability.loading';
-let availabilityViewDate = new Date();
-
-const availabilityMonthEl = document.getElementById('availabilityMonth');
-const availabilityGridEl = document.getElementById('availabilityGrid');
-const availabilityStatusEl = document.getElementById('availabilityStatus');
-const availabilityPrevBtn = document.getElementById('availabilityPrev');
-const availabilityNextBtn = document.getElementById('availabilityNext');
-
-function availabilityText(key) {
-    return translations[currentLang][key] || translations.hr[key] || '';
-}
-
-function availabilityISO(year, monthIndex, day) {
-    const m = String(monthIndex + 1).padStart(2, '0');
-    const d = String(day).padStart(2, '0');
-    return `${year}-${m}-${d}`;
-}
-
-function availabilityTodayISO() {
-    const today = new Date();
-    return availabilityISO(today.getFullYear(), today.getMonth(), today.getDate());
-}
-
-function formatAvailabilityDate(iso) {
-    const parts = iso.split('-');
-    const year = parts[0];
-    const monthIndex = parseInt(parts[1], 10) - 1;
-    const day = parseInt(parts[2], 10);
-
-    if (currentLang === 'en') {
-        return `${availabilityMonthNames.en[monthIndex]} ${day}, ${year}`;
-    }
-
-    return `${day}. ${availabilityMonthNamesGenitive[monthIndex]} ${year}.`;
-}
-
-function isAvailabilityBooked(iso) {
-    return availabilityBookings.some(booking => (
-        iso >= booking.start_date && iso <= booking.end_date
-    ));
-}
-
-function setAvailabilityStatus(key) {
-    availabilityStatusKey = key;
-    if (!availabilityStatusEl) return;
-    availabilityStatusEl.setAttribute('data-i18n', key);
-    availabilityStatusEl.textContent = availabilityText(key);
-}
-
-function renderAvailabilityCalendar() {
-    if (!availabilityMonthEl || !availabilityGridEl) return;
-
-    const year = availabilityViewDate.getFullYear();
-    const month = availabilityViewDate.getMonth();
-    const today = availabilityTodayISO();
-    const monthName = availabilityMonthNames[currentLang][month];
-    const previousLabel = currentLang === 'hr' ? 'Prethodni mjesec' : 'Previous month';
-    const nextLabel = currentLang === 'hr' ? 'Sljedeći mjesec' : 'Next month';
-
-    availabilityMonthEl.textContent = currentLang === 'hr'
-        ? `${monthName} ${year}.`
-        : `${monthName} ${year}`;
-
-    if (availabilityPrevBtn) availabilityPrevBtn.setAttribute('aria-label', previousLabel);
-    if (availabilityNextBtn) availabilityNextBtn.setAttribute('aria-label', nextLabel);
-
-    availabilityGridEl.innerHTML = '';
-
-    const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    for (let blank = 0; blank < firstWeekday; blank++) {
-        const empty = document.createElement('div');
-        empty.className = 'availability-empty';
-        availabilityGridEl.appendChild(empty);
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-        const iso = availabilityISO(year, month, day);
-        const booked = isAvailabilityBooked(iso);
-        const past = iso < today;
-        const cell = document.createElement('div');
-        const classes = ['availability-day'];
-
-        if (booked) classes.push('availability-occupied');
-        if (past) classes.push('availability-past');
-        if (iso === today) classes.push('availability-today');
-
-        cell.className = classes.join(' ');
-        cell.textContent = String(day);
-        cell.setAttribute('role', 'gridcell');
-        cell.setAttribute('aria-disabled', past ? 'true' : 'false');
-        cell.setAttribute(
-            'aria-label',
-            `${formatAvailabilityDate(iso)} - ${booked ? availabilityText('availability.occupied') : availabilityText('availability.available')}`
-        );
-
-        availabilityGridEl.appendChild(cell);
-    }
-}
-
-function refreshAvailabilityLanguage() {
-    if (availabilityStatusEl) {
-        availabilityStatusEl.textContent = availabilityText(availabilityStatusKey);
-    }
-    renderAvailabilityCalendar();
-}
-
-function loadAvailabilityBookings() {
-    if (!availabilityGridEl) return Promise.resolve();
-
-    const url = `${APARTMAN55_SUPABASE_URL}/rest/v1/bookings?select=id,start_date,end_date&order=start_date.asc`;
-
-    return fetch(url, {
-        method: 'GET',
-        headers: {
-            apikey: APARTMAN55_SUPABASE_KEY,
-            Authorization: `Bearer ${APARTMAN55_SUPABASE_KEY}`,
-            Accept: 'application/json'
-        },
-        cache: 'no-store'
-    })
-        .then(response => {
-            if (!response.ok) throw new Error('Availability request failed');
-            return response.json();
-        })
-        .then(data => {
-            availabilityBookings = Array.isArray(data) ? data : [];
-            setAvailabilityStatus('availability.ready');
-            renderAvailabilityCalendar();
-        })
-        .catch(() => {
-            setAvailabilityStatus('availability.error');
-            renderAvailabilityCalendar();
-        });
-}
-
-if (availabilityPrevBtn) {
-    availabilityPrevBtn.addEventListener('click', () => {
-        availabilityViewDate = new Date(
-            availabilityViewDate.getFullYear(),
-            availabilityViewDate.getMonth() - 1,
-            1
-        );
-        renderAvailabilityCalendar();
-    });
-}
-
-if (availabilityNextBtn) {
-    availabilityNextBtn.addEventListener('click', () => {
-        availabilityViewDate = new Date(
-            availabilityViewDate.getFullYear(),
-            availabilityViewDate.getMonth() + 1,
-            1
-        );
-        renderAvailabilityCalendar();
-    });
-}
-
-if (availabilityGridEl) {
-    renderAvailabilityCalendar();
-    loadAvailabilityBookings();
-    setInterval(loadAvailabilityBookings, 60000);
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) loadAvailabilityBookings();
-    });
-}
 
 // ─── Premium motion: navbar, hero parallax, image drift ─────
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -772,38 +545,16 @@ function initCinematicMotion() {
         clearProps: 'transform,opacity'
     });
 
-    /* 6 — LOCATION: columns from opposite sides, map uncovers, amenities cascade */
+    /* 6 — LOCATION: centred column rises in, amenities cascade */
     const locationTl = gsap.timeline({
         defaults: { ease: 'power4.out' },
         scrollTrigger: { trigger: '#lokacija', start: 'top 72%', once: true }
     });
     locationTl
-        .from('#lokacija .grid-2 > div:first-child > *:not(.amenities-grid)',
-            { x: dist(-120), opacity: 0, duration: 1.1, stagger: 0.13 })
+        .from('#lokacija .location-center > *:not(.amenities-grid)',
+            { y: dist(60), opacity: 0, duration: 1.1, stagger: 0.13 })
         .from('#lokacija .amenity',
-            { x: dist(-46), opacity: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform,opacity' }, 0.45)
-        .fromTo('.map-embed',
-            { clipPath: 'inset(10% 10% 10% 10%)', x: dist(130), scale: 0.9, opacity: 0 },
-            {
-                clipPath: 'inset(0% 0% 0% 0%)', x: 0, scale: 1, opacity: 1,
-                duration: 1.5, ease: 'power3.inOut',
-                onComplete: () => gsap.set('.map-embed', { clearProps: 'clipPath' })
-            }, 0.15);
-
-    /* opposing drift while scrolling through the section: text glides left,
-       map glides right (xPercent on the map so it composes with its entrance x) */
-    gsap.fromTo('#lokacija .grid-2 > div:first-child',
-        { x: dist(34) },
-        {
-            x: dist(-58), ease: 'none',
-            scrollTrigger: { trigger: '#lokacija', start: 'top bottom', end: 'bottom top', scrub: true }
-        });
-    gsap.fromTo('.map-embed',
-        { xPercent: pct(-6) },
-        {
-            xPercent: pct(6), ease: 'none',
-            scrollTrigger: { trigger: '#lokacija', start: 'top bottom', end: 'bottom top', scrub: true }
-        });
+            { y: dist(30), opacity: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform,opacity' }, 0.45);
 
     /* 7 — SURROUNDINGS: buttons + subtitle, then cards from alternating sides */
     gsap.from('#okolica .okolica-actions, #okolica .okolica-subtitle', {
@@ -828,40 +579,14 @@ function initCinematicMotion() {
             });
     });
 
-    /* 8 — AVAILABILITY: the two panels glide together from opposite sides as
-       the section enters (scrubbed), settling into the original layout.
-       Calendar/Supabase logic untouched; cells cascade via CSS on render. */
-    gsap.from('.availability-calendar', {
-        opacity: 0, duration: 1.1, ease: 'power2.out',
-        scrollTrigger: { trigger: '.availability-shell', start: 'top 88%', once: true }
-    });
-    gsap.from('.availability-side', {
-        opacity: 0, duration: 1.1, delay: 0.15, ease: 'power2.out',
-        scrollTrigger: { trigger: '.availability-shell', start: 'top 88%', once: true }
-    });
-    gsap.fromTo('.availability-calendar',
-        { x: dist(-90) },
-        {
-            x: 0, ease: 'power1.out',
-            scrollTrigger: { trigger: '.availability-shell', start: 'top bottom', end: 'top 40%', scrub: true }
-        });
-    gsap.fromTo('.availability-side',
-        { x: dist(90) },
-        {
-            x: 0, ease: 'power1.out',
-            scrollTrigger: { trigger: '.availability-shell', start: 'top bottom', end: 'top 40%', scrub: true }
-        });
-
-    /* 9 — CONTACT: heading, main CTA, secondary actions, contact lines */
+    /* 8 — CONTACT: heading, then the booking CTA */
     const contactTl = gsap.timeline({
         defaults: { ease: 'power4.out' },
         scrollTrigger: { trigger: '#kontakt .booking-card', start: 'top 78%', once: true }
     });
     contactTl
         .from('#kontakt .booking-header > *', { y: dist(60), opacity: 0, duration: 1.0, stagger: 0.15 })
-        .from('#kontakt .btn-booking', { x: dist(-90), opacity: 0, scale: 0.94, duration: 1.0, clearProps: 'transform,opacity' }, 0.5)
-        .from('#kontakt .booking-secondary', { x: dist(90), opacity: 0, duration: 1.0, clearProps: 'transform,opacity' }, 0.68)
-        .from('#kontakt .booking-contact', { y: dist(34), opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.9);
+        .from('#kontakt .btn-booking', { x: dist(-90), opacity: 0, scale: 0.94, duration: 1.0, clearProps: 'transform,opacity' }, 0.5);
 
     /* footer */
     gsap.from('.footer-inner', {

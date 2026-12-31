@@ -20,7 +20,7 @@
     <nav id="navbar">
         <div class="nav-container">
             <div class="logo-group">
-                <img src="img/img13.jpg" alt="Apartman 55" class="logo-img">
+                <img src="img/hero.jpg" alt="Apartman 55" class="logo-img">
                 <div class="logo-text">
                     <span class="logo-label">Ekskluzivni Smještaj ★★★</span>
                     <span class="logo-name">Apartman 55</span>
@@ -267,8 +267,8 @@
 
     <!-- Location -->
     <section id="lokacija" class="section">
-        <div class="container grid-2">
-            <div class="reveal reveal-left">
+        <div class="container">
+            <div class="location-center reveal">
                 <span class="section-label" data-i18n="loc.label">Lokacija</span>
                 <h2 data-i18n="loc.h2">U srcu Rijeke</h2>
                 <p class="location-desc" data-i18n="loc.desc">Smješteni na mirnoj adresi Ul. Bože Starca Jurićeva 55, Rijeka — u tišini gradske četvrti, a svega nekoliko minuta od Korza i svih sadržaja koje Rijeka nudi.</p>
@@ -285,13 +285,6 @@
                     <span data-i18n="loc.map-cta">Otvori u Google Mapsu</span>
                     <i data-lucide="external-link"></i>
                 </a>
-            </div>
-            <div class="map-embed reveal reveal-right">
-                <iframe
-                    src="https://maps.google.com/maps?q=Ul.+Bo%C5%BEe+Starca+Juri%C4%87eva+55,+51000+Rijeka&output=embed"
-                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" title="Lokacija Apartmana 55">
-                </iframe>
             </div>
         </div>
     </section>
@@ -401,52 +394,6 @@
         </div>
     </section>
 
-    <!-- Availability -->
-    <section id="dostupnost" class="section availability-section reveal">
-        <div class="container">
-            <div class="section-header-center">
-                <span class="section-label" data-i18n="availability.label">Dostupnost</span>
-                <h2 data-i18n="availability.h2">Kalendar dostupnosti</h2>
-            </div>
-
-            <div class="availability-shell reveal-child" aria-label="Kalendar dostupnosti">
-                <div class="availability-calendar">
-                    <div class="availability-nav">
-                        <button type="button" class="availability-nav-btn" id="availabilityPrev" aria-label="Prethodni mjesec">
-                            <i data-lucide="chevron-left"></i>
-                        </button>
-                        <div class="availability-title" id="availabilityMonth" aria-live="polite"></div>
-                        <button type="button" class="availability-nav-btn" id="availabilityNext" aria-label="Sljedeći mjesec">
-                            <i data-lucide="chevron-right"></i>
-                        </button>
-                    </div>
-
-                    <div class="availability-weekdays" aria-hidden="true">
-                        <span data-i18n="availability.mon">Pon</span>
-                        <span data-i18n="availability.tue">Uto</span>
-                        <span data-i18n="availability.wed">Sri</span>
-                        <span data-i18n="availability.thu">Čet</span>
-                        <span data-i18n="availability.fri">Pet</span>
-                        <span data-i18n="availability.sat">Sub</span>
-                        <span data-i18n="availability.sun">Ned</span>
-                    </div>
-
-                    <div class="availability-grid" id="availabilityGrid" role="grid" aria-label="Kalendar dostupnosti"></div>
-                </div>
-
-                <div class="availability-side">
-                    <div class="availability-legend">
-                        <span><i class="legend-dot legend-dot-free"></i><span data-i18n="availability.available">Dostupno</span></span>
-                        <span><i class="legend-dot legend-dot-occupied"></i><span data-i18n="availability.occupied">Zauzeto</span></span>
-                        <span><i class="legend-dot legend-dot-today"></i><span data-i18n="availability.today">Danas</span></span>
-                    </div>
-                    <p class="availability-note" id="availabilityStatus" data-i18n="availability.loading">Učitavanje dostupnosti...</p>
-                    <a href="#kontakt" class="availability-cta" data-i18n="availability.inquiry">Pošalji upit</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Contact / Booking -->
     <section id="kontakt" class="section bg-dark reveal">
         <div class="container">
@@ -454,33 +401,12 @@
                 <div class="booking-header">
                     <span class="section-label" data-i18n="contact.label">Rezervacija</span>
                     <h2 class="white" data-i18n="contact.h2">Planirate boravak?</h2>
-                    <p class="booking-sub" data-i18n="contact.sub">Odaberite željene datume i rezervirajte direktno ili nas kontaktirajte za personaliziranu ponudu.</p>
+                    <p class="booking-sub" data-i18n="contact.sub">Odaberite željene datume i rezervirajte svoj boravak putem Booking.com-a.</p>
                 </div>
                 <div class="booking-actions">
                     <a href="https://www.booking.com/hotel/hr/apartman-55.hr.html?aid=356980&label=gog235jc-10CAsoZUILYXBhcnRtYW4tNTVIJFgDaGWIAQGYATO4ARfIAQzYAQPoAQH4AQGIAgGoAgG4Apr_s88GwAIB0gIkYWVmMGYxMTgtYTk0Mi00Y2JhLWFmNWQtYmRkOTg5ZDUzZjU22AIB4AIB&sid=4172fbc46ccfca0fe8ee6f0603841e77&age=0&checkin=2026-06-01&checkout=2026-06-06&dest_id=-94414&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&soh=1&sr_order=popularity&srepoch=1777139616&srpvid=ffd57dce98900bdc&type=total&ucfs=1&#no_availability_msg" target="_blank" rel="noopener" class="btn-booking">
                         <i data-lucide="calendar"></i>
                         <span data-i18n="contact.book">Rezerviraj preko Booking.com</span>
-                    </a>
-                    <div class="booking-secondary">
-                        <a href="mailto:jasnaisinisa@gmail.com" class="btn-secondary-action">
-                            <i data-lucide="mail"></i>
-                            <span data-i18n="contact.email">Pošalji upit</span>
-                        </a>
-                        <a href="tel:+385913862703" class="btn-secondary-action">
-                            <i data-lucide="phone"></i>
-                            <span data-i18n="contact.phone">Nazovi odmah</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="booking-contact">
-                    <a href="tel:+385913862703" class="contact-line">
-                        <i data-lucide="phone"></i>
-                        +385 91 3862 703
-                    </a>
-                    <span class="contact-divider">&middot;</span>
-                    <a href="mailto:jasnaisinisa@gmail.com" class="contact-line">
-                        <i data-lucide="mail"></i>
-                        jasnaisinisa@gmail.com
                     </a>
                 </div>
             </div>
@@ -495,6 +421,7 @@
                 <span class="footer-name">Apartman 55</span>
             </div>
             <p class="footer-address">Ul. Bože Starca Jurićeva 55 &middot; 51000 Rijeka &middot; Hrvatska</p>
+            <a href="/APARTMAN_55_CJENIK_IZMIJENJENI_DATUMI.csv"class="footer-legal" type="text/csv">Cjenik usluga (CSV)</a>
             <p class="footer-copy" data-i18n="footer.copy">© 2024 Apartman 55 Rijeka. Sva prava pridržana.</p>
         </div>
     </footer>
