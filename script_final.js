@@ -78,8 +78,9 @@ function lightboxNav(direction) {
 // ─── Keyboard navigation ─────────────────────────────────────
 document.addEventListener('keydown', e => {
     const lb = document.getElementById('lightbox');
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
     if (lb.style.display !== 'flex') return;
-    if (e.key === 'Escape')     { closeLightbox(); closeMenu(); }
+    if (e.key === 'Escape')     closeLightbox();
     if (e.key === 'ArrowLeft')  lightboxNav(-1);
     if (e.key === 'ArrowRight') lightboxNav(1);
 });
@@ -97,7 +98,7 @@ lb.addEventListener('touchend', e => {
     if (Math.abs(diff) > 50) lightboxNav(diff > 0 ? 1 : -1);
 }, { passive: true });
 
-// ─── Language Toggle (HR ↔ EN) ───────────────────────────────
+// ─── Languages (HR default · EN / DE / IT) ───────────────────
 const translations = {
     hr: {
         'nav.about':      'O nama',
@@ -122,7 +123,7 @@ const translations = {
         'feat1.h4':       'Privatni parking',
         'feat1.p':        'Osigurano parking mjesto ispred apartmana — bez stresa pri dolasku.',
         'feat2.h4':       'Brzi Wi-Fi',
-        'feat2.p':        'Gigabitna veza za nesmetan rad ili streaming tokom cijelog boravka.',
+        'feat2.p':        'Gigabitna veza za nesmetan rad ili streaming tijekom cijelog boravka.',
         'feat3.h4':       'Opremljena kuhinja',
         'feat3.p':        'Potpuno opremljena kuhinja za pripremu obroka po vlastitoj želji.',
         'feat4.h4':       'Mirna lokacija',
@@ -168,6 +169,38 @@ const translations = {
         'contact.sub':    'Odaberite željene datume i rezervirajte svoj boravak putem Booking.com-a.',
         'contact.book':   'Rezerviraj preko Booking.com',
         'footer.copy':    '© 2024 Apartman 55 Rijeka. Sva prava pridržana.',
+        'logo.label':         'Ekskluzivni Smještaj ★★★',
+        'place.monument':     'Spomenik Borcima 1941–1945',
+        'place.lourdes':      'Kapucinska crkva Lurdske Gospe',
+        'place.museum':       'Pomorski i povijesni muzej Hrv. primorja',
+        'place.tower':        'Gradski Toranj',
+        'place.vitus':        'Crkva svetog Vida',
+        'place.trsatchurch':  'Crkva Gospe Trsatske',
+        'place.trsatcastle':  'Trsatska gradina',
+        'place.angiolinapark':'Park Angiolina',
+        'place.maiden':       'Djevojka s galebom',
+        'place.lovran':       'Stari grad u Lovranu',
+        'place.kantrida':     'Plaža Kantrida',
+        'place.fiumana':      'Plaža Fiumana',
+        'place.nora':         'Plaža Vila Nora',
+        'place.childbeach':   'Dječja plaža – Bolnica Kantrida',
+        'place.bivio':        'Plaža Bivio',
+        'place.busopatija':   'Autobusni kolodvor Opatija',
+        'place.airport':      'Zračna luka Rijeka',
+        'badge.cafe':         'Kafić',
+        'badge.restaurant':   'Restoran',
+        'badge.train':        'Vlak',
+        'badge.bus':          'Autobus',
+        'footer.address':     'Ul. Bože Starca Jurićeva 55 · 51000 Rijeka · Hrvatska',
+        'footer.pricelist':   'Cjenik usluga (CSV)',
+        'alt.interior':       'Interijer apartmana',
+        'alt.gallery':        'Fotografija iz galerije',
+        'aria.lang':          'Jezik',
+        'aria.menu-open':     'Otvori izbornik',
+        'aria.menu-close':    'Zatvori izbornik',
+        'aria.lb-close':      'Zatvori galeriju',
+        'aria.lb-prev':       'Prethodna fotografija',
+        'aria.lb-next':       'Sljedeća fotografija',
     },
     en: {
         'nav.about':      'About',
@@ -198,7 +231,7 @@ const translations = {
         'feat4.h4':       'Quiet location',
         'feat4.p':        'A peaceful street far from city noise — perfect for rest and relaxation.',
         'feat5.h4':       'Close to Rijeka centre',
-        'feat5.p':        'Just a few minutes walk to Korzo, restaurants and cultural attractions.',
+        'feat5.p':        'Just a few minutes’ walk to Korzo, restaurants and cultural attractions.',
         'feat6.h4':       'Self check-in',
         'feat6.p':        'Flexible arrival at any time — access without waiting.',
         'gallery.label':  'Gallery',
@@ -238,28 +271,307 @@ const translations = {
         'contact.sub':    'Choose your preferred dates and book your stay via Booking.com.',
         'contact.book':   'Book via Booking.com',
         'footer.copy':    '© 2024 Apartman 55 Rijeka. All rights reserved.',
+        'logo.label':         'Exclusive Accommodation ★★★',
+        'place.monument':     'Monument to the Fighters 1941–1945',
+        'place.lourdes':      'Capuchin Church of Our Lady of Lourdes',
+        'place.museum':       'Maritime and History Museum of the Croatian Littoral',
+        'place.tower':        'City Tower',
+        'place.vitus':        'St. Vitus Cathedral',
+        'place.trsatchurch':  'Church of Our Lady of Trsat',
+        'place.trsatcastle':  'Trsat Castle',
+        'place.angiolinapark':'Angiolina Park',
+        'place.maiden':       'Maiden with the Seagull',
+        'place.lovran':       'Lovran Old Town',
+        'place.kantrida':     'Kantrida Beach',
+        'place.fiumana':      'Fiumana Beach',
+        'place.nora':         'Vila Nora Beach',
+        'place.childbeach':   'Children’s beach – Kantrida Hospital',
+        'place.bivio':        'Bivio Beach',
+        'place.busopatija':   'Opatija Bus Station',
+        'place.airport':      'Rijeka Airport',
+        'badge.cafe':         'Café',
+        'badge.restaurant':   'Restaurant',
+        'badge.train':        'Train',
+        'badge.bus':          'Bus',
+        'footer.address':     'Ul. Bože Starca Jurićeva 55 · 51000 Rijeka · Croatia',
+        'footer.pricelist':   'Price list (CSV)',
+        'alt.interior':       'Apartment interior',
+        'alt.gallery':        'Gallery photo',
+        'aria.lang':          'Language',
+        'aria.menu-open':     'Open menu',
+        'aria.menu-close':    'Close menu',
+        'aria.lb-close':      'Close gallery',
+        'aria.lb-prev':       'Previous photo',
+        'aria.lb-next':       'Next photo',
+    },
+    de: {
+        'nav.about':          'Über uns',
+        'nav.gallery':        'Galerie',
+        'nav.reviews':        'Bewertungen',
+        'nav.location':       'Lage',
+        'nav.book':           'Buchen',
+        'nav.book-mobile':    'Jetzt buchen',
+        'hero.eyebrow':       'Boutique Stay · Rijeka, Kroatien',
+        'hero.sub':           'Entdecken Sie Ruhe und Eleganz im Herzen von Rijeka.',
+        'hero.cta1':          'Jetzt buchen',
+        'hero.cta2':          'Galerie ansehen',
+        'about.label':        'Über uns',
+        'about.h2':           'Die perfekte Verbindung von Design und Komfort',
+        'about.p1':           'Das Apartman 55 verbindet modernes Design nahtlos mit Komfort. Jedes Detail der Einrichtung wurde sorgfältig durchdacht, damit Ihr Aufenthalt unvergesslich wird.',
+        'about.p2':           'Genießen Sie das geräumige Wohnzimmer, die bestens ausgestattete Küche und das Schlafzimmer als Oase der Ruhe. Die Lage in der Straße Bože Starca Jurićeva 55 bietet Ihnen erholsame Ruhe und eine schnelle Verbindung ins Zentrum.',
+        'about.stat1':        'm² Wohnfläche',
+        'about.stat2':        'Gäste max.',
+        'about.stat3':        'Durchschnittsbewertung',
+        'features.label':     'Vorteile',
+        'features.h2':        'Warum Apartman 55?',
+        'feat1.h4':           'Privatparkplatz',
+        'feat1.p':            'Reservierter Parkplatz direkt vor dem Apartment – für eine stressfreie Anreise.',
+        'feat2.h4':           'Schnelles WLAN',
+        'feat2.p':            'Gigabit-Verbindung für ungestörtes Arbeiten oder Streaming während des gesamten Aufenthalts.',
+        'feat3.h4':           'Ausgestattete Küche',
+        'feat3.p':            'Voll ausgestattete Küche, in der Sie ganz nach Ihren Wünschen kochen können.',
+        'feat4.h4':           'Ruhige Lage',
+        'feat4.p':            'Eine ruhige Straße fernab vom Stadtlärm – perfekt zum Erholen und Entspannen.',
+        'feat5.h4':           'Nahe dem Zentrum von Rijeka',
+        'feat5.p':            'Nur wenige Gehminuten vom Korzo, von Restaurants und kulturellen Einrichtungen entfernt.',
+        'feat6.h4':           'Self-Check-in',
+        'feat6.p':            'Flexible Anreise zu jeder Zeit – Zugang ohne Wartezeit.',
+        'gallery.label':      'Galerie',
+        'gallery.h2':         'Entdecken Sie jeden Winkel',
+        'reviews.label':      'Bewertungen',
+        'reviews.h2':         'Was unsere Gäste sagen',
+        'review1.text':       '„Geräumiges, schönes Apartment, gut ausgestattet und komfortabel. Die Eigentümer sind sehr hilfsbereit und gastfreundlich.“',
+        'review1.origin':     'Belarus',
+        'review2.text':       '„Es war eine meiner besten Erfahrungen. Der Gastgeber war sehr freundlich und bei allen Fragen immer erreichbar.“',
+        'review2.origin':     'Deutschland',
+        'review3.text':       '„Es bot uns perfekte Entspannung und zugleich hervorragende Unterhaltungsmöglichkeiten.“',
+        'review3.origin':     'Ungarn',
+        'rating.source':      'Booking.com · 48 Bewertungen',
+        'loc.label':          'Lage',
+        'loc.h2':             'Im Herzen von Rijeka',
+        'loc.desc':           'In ruhiger Lage an der Adresse Ul. Bože Starca Jurićeva 55, Rijeka – in einem stillen Stadtviertel und nur wenige Minuten vom Korzo und allem entfernt, was Rijeka zu bieten hat.',
+        'amen.wifi':          'Schnelles WLAN',
+        'amen.parking':       'Privatparkplatz',
+        'amen.ac':            'Klimaanlage',
+        'amen.tv':            'Smart-TV',
+        'amen.coffee':        'Kaffeemaschine',
+        'amen.terrace':       'Große Terrasse',
+        'loc.map-cta':        'In Google Maps öffnen',
+        'okolica.label':      'Lage',
+        'okolica.h2':         'Umgebung des Apartments',
+        'okolica.btn1':       'Verfügbare Termine finden',
+        'okolica.btn2':       'Gute Lage – Karte anzeigen',
+        'okolica.subtitle':   'Was in der Nähe ist',
+        'cat.landmarks':      'Sehenswürdigkeiten',
+        'cat.restaurants':    'Restaurants und Cafés',
+        'cat.attractions':    'Top-Attraktionen',
+        'cat.beaches':        'Strände in der Umgebung',
+        'cat.transport':      'Öffentliche Verkehrsmittel',
+        'cat.airports':       'Nächstgelegene Flughäfen',
+        'contact.label':      'Reservierung',
+        'contact.h2':         'Planen Sie einen Aufenthalt?',
+        'contact.sub':        'Wählen Sie Ihre Wunschdaten und buchen Sie Ihren Aufenthalt über Booking.com.',
+        'contact.book':       'Über Booking.com buchen',
+        'footer.copy':        '© 2024 Apartman 55 Rijeka. Alle Rechte vorbehalten.',
+        'logo.label':         'Exklusive Unterkunft ★★★',
+        'place.monument':     'Denkmal für die Kämpfer 1941–1945',
+        'place.lourdes':      'Kapuzinerkirche Unserer Lieben Frau von Lourdes',
+        'place.museum':       'Schifffahrts- und Geschichtsmuseum des Kroatischen Küstenlandes',
+        'place.tower':        'Stadtturm',
+        'place.vitus':        'St.-Veits-Kathedrale',
+        'place.trsatchurch':  'Kirche Unserer Lieben Frau von Trsat',
+        'place.trsatcastle':  'Burg Trsat',
+        'place.angiolinapark':'Park Angiolina',
+        'place.maiden':       'Mädchen mit der Möwe',
+        'place.lovran':       'Altstadt von Lovran',
+        'place.kantrida':     'Strand Kantrida',
+        'place.fiumana':      'Strand Fiumana',
+        'place.nora':         'Strand Vila Nora',
+        'place.childbeach':   'Kinderstrand – Krankenhaus Kantrida',
+        'place.bivio':        'Strand Bivio',
+        'place.busopatija':   'Busbahnhof Opatija',
+        'place.airport':      'Flughafen Rijeka',
+        'badge.cafe':         'Café',
+        'badge.restaurant':   'Restaurant',
+        'badge.train':        'Zug',
+        'badge.bus':          'Bus',
+        'footer.address':     'Ul. Bože Starca Jurićeva 55 · 51000 Rijeka · Kroatien',
+        'footer.pricelist':   'Preisliste (CSV)',
+        'alt.interior':       'Innenraum des Apartments',
+        'alt.gallery':        'Galeriefoto',
+        'aria.lang':          'Sprache',
+        'aria.menu-open':     'Menü öffnen',
+        'aria.menu-close':    'Menü schließen',
+        'aria.lb-close':      'Galerie schließen',
+        'aria.lb-prev':       'Vorheriges Foto',
+        'aria.lb-next':       'Nächstes Foto',
+    },
+    it: {
+        'nav.about':          'Chi siamo',
+        'nav.gallery':        'Galleria',
+        'nav.reviews':        'Recensioni',
+        'nav.location':       'Posizione',
+        'nav.book':           'Prenota',
+        'nav.book-mobile':    'Prenota ora',
+        'hero.eyebrow':       'Boutique Stay · Rijeka, Croazia',
+        'hero.sub':           'Scoprite pace ed eleganza nel cuore di Rijeka.',
+        'hero.cta1':          'Prenota ora',
+        'hero.cta2':          'Guarda la galleria',
+        'about.label':        'Chi siamo',
+        'about.h2':           'L’unione perfetta di design e comfort',
+        'about.p1':           'Apartman 55 offre una combinazione impeccabile di design moderno e comfort. Ogni dettaglio degli interni è stato studiato con cura per rendere indimenticabile il vostro soggiorno.',
+        'about.p2':           'Godetevi l’ampio soggiorno, la cucina perfettamente attrezzata e la camera da letto, una vera oasi di pace. La posizione in via Bože Starca Jurićeva 55 vi garantisce un soggiorno tranquillo con un rapido collegamento al centro.',
+        'about.stat1':        'm² di superficie',
+        'about.stat2':        'ospiti max.',
+        'about.stat3':        'valutazione media',
+        'features.label':     'Vantaggi',
+        'features.h2':        'Perché scegliere Apartman 55?',
+        'feat1.h4':           'Parcheggio privato',
+        'feat1.p':            'Posto auto riservato davanti all’appartamento, per un arrivo senza stress.',
+        'feat2.h4':           'Wi-Fi veloce',
+        'feat2.p':            'Connessione gigabit per lavorare o guardare contenuti in streaming senza interruzioni per tutto il soggiorno.',
+        'feat3.h4':           'Cucina attrezzata',
+        'feat3.p':            'Cucina completamente attrezzata per preparare i pasti come preferite.',
+        'feat4.h4':           'Posizione tranquilla',
+        'feat4.p':            'Una via silenziosa lontana dal rumore della città, perfetta per riposare e rilassarsi.',
+        'feat5.h4':           'Vicino al centro di Rijeka',
+        'feat5.p':            'A pochi minuti a piedi dal Korzo, dai ristoranti e dai luoghi della cultura.',
+        'feat6.h4':           'Self check-in',
+        'feat6.p':            'Arrivo flessibile a qualsiasi ora, con accesso senza attese.',
+        'gallery.label':      'Galleria',
+        'gallery.h2':         'Esplorate ogni angolo',
+        'reviews.label':      'Recensioni',
+        'reviews.h2':         'Cosa dicono i nostri ospiti',
+        'review1.text':       '«Appartamento spazioso e bello, ben attrezzato e confortevole. I proprietari sono molto disponibili e ospitali.»',
+        'review1.origin':     'Bielorussia',
+        'review2.text':       '«È stata una delle mie migliori esperienze. L’host è stato molto gentile e sempre disponibile per qualsiasi domanda.»',
+        'review2.origin':     'Germania',
+        'review3.text':       '«Ci ha offerto un relax perfetto e, allo stesso tempo, ottime possibilità di svago.»',
+        'review3.origin':     'Ungheria',
+        'rating.source':      'Booking.com · 48 recensioni',
+        'loc.label':          'Posizione',
+        'loc.h2':             'Nel cuore di Rijeka',
+        'loc.desc':           'Al tranquillo indirizzo Ul. Bože Starca Jurićeva 55, Rijeka: nella quiete di un quartiere cittadino, a pochi minuti dal Korzo e da tutto ciò che Rijeka ha da offrire.',
+        'amen.wifi':          'Wi-Fi veloce',
+        'amen.parking':       'Parcheggio privato',
+        'amen.ac':            'Aria condizionata',
+        'amen.tv':            'Smart TV',
+        'amen.coffee':        'Macchina da caffè',
+        'amen.terrace':       'Ampia terrazza',
+        'loc.map-cta':        'Apri in Google Maps',
+        'okolica.label':      'Posizione',
+        'okolica.h2':         'I dintorni dell’appartamento',
+        'okolica.btn1':       'Trova le date disponibili',
+        'okolica.btn2':       'Ottima posizione – mostra mappa',
+        'okolica.subtitle':   'Cosa c’è nelle vicinanze',
+        'cat.landmarks':      'Luoghi di interesse',
+        'cat.restaurants':    'Ristoranti e caffè',
+        'cat.attractions':    'Attrazioni più popolari',
+        'cat.beaches':        'Spiagge nei dintorni',
+        'cat.transport':      'Trasporti pubblici',
+        'cat.airports':       'Aeroporti più vicini',
+        'contact.label':      'Prenotazione',
+        'contact.h2':         'State pianificando un soggiorno?',
+        'contact.sub':        'Scegliete le date che preferite e prenotate il vostro soggiorno su Booking.com.',
+        'contact.book':       'Prenota su Booking.com',
+        'footer.copy':        '© 2024 Apartman 55 Rijeka. Tutti i diritti riservati.',
+        'logo.label':         'Alloggio esclusivo ★★★',
+        'place.monument':     'Monumento ai Combattenti 1941–1945',
+        'place.lourdes':      'Chiesa dei Cappuccini di Nostra Signora di Lourdes',
+        'place.museum':       'Museo marittimo e storico del Litorale croato',
+        'place.tower':        'Torre civica',
+        'place.vitus':        'Cattedrale di San Vito',
+        'place.trsatchurch':  'Chiesa della Madonna di Tersatto',
+        'place.trsatcastle':  'Castello di Tersatto',
+        'place.angiolinapark':'Parco Angiolina',
+        'place.maiden':       'Fanciulla col gabbiano',
+        'place.lovran':       'Centro storico di Lovran',
+        'place.kantrida':     'Spiaggia Kantrida',
+        'place.fiumana':      'Spiaggia Fiumana',
+        'place.nora':         'Spiaggia Vila Nora',
+        'place.childbeach':   'Spiaggia per bambini – Ospedale Kantrida',
+        'place.bivio':        'Spiaggia Bivio',
+        'place.busopatija':   'Autostazione di Opatija',
+        'place.airport':      'Aeroporto di Rijeka',
+        'badge.cafe':         'Caffè',
+        'badge.restaurant':   'Ristorante',
+        'badge.train':        'Treno',
+        'badge.bus':          'Autobus',
+        'footer.address':     'Ul. Bože Starca Jurićeva 55 · 51000 Rijeka · Croazia',
+        'footer.pricelist':   'Listino prezzi (CSV)',
+        'alt.interior':       'Interni dell’appartamento',
+        'alt.gallery':        'Foto della galleria',
+        'aria.lang':          'Lingua',
+        'aria.menu-open':     'Apri il menu',
+        'aria.menu-close':    'Chiudi il menu',
+        'aria.lb-close':      'Chiudi la galleria',
+        'aria.lb-prev':       'Foto precedente',
+        'aria.lb-next':       'Foto successiva',
     }
 };
+
+const languageNames = { hr: 'Hrvatski', en: 'English', de: 'Deutsch', it: 'Italiano' };
+const bookingLocales = { hr: 'hr', en: 'en-gb', de: 'de', it: 'it' };
+const LANG_STORAGE_KEY = 'apartman55-lang';
 
 let currentLang = 'hr';
 
 function applyLanguage(lang) {
+    if (!Object.prototype.hasOwnProperty.call(translations, lang)) return;
+    currentLang = lang;
     const dict = translations[lang];
+
     document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key] !== undefined) el.textContent = dict[key];
+        el.textContent = dict[el.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        el.alt = dict[el.dataset.i18nAlt];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', dict[el.dataset.i18nAria]);
+    });
+    // decimal comma everywhere except English
+    document.querySelectorAll('.okolica-dist').forEach(el => {
+        el.textContent = lang === 'en'
+            ? el.textContent.replace(',', '.')
+            : el.textContent.replace('.', ',');
+    });
+    // open Booking.com in the visitor's language
+    document.querySelectorAll('.btn-booking').forEach(el => {
+        el.href = el.href.replace(/apartman-55\.[a-z-]+\.html/, `apartman-55.${bookingLocales[lang]}.html`);
     });
     document.documentElement.lang = lang;
-    const btn = document.getElementById('langToggle');
-    if (btn) btn.textContent = lang === 'hr' ? 'EN' : 'HR';
+
+    // the switcher always offers the three languages that are not active
+    const others = Object.keys(translations).filter(code => code !== lang);
+    document.querySelectorAll('#langSwitch button').forEach((btn, index) => {
+        const code = others[index];
+        btn.dataset.lang = code;
+        btn.lang = code;
+        btn.textContent = code.toUpperCase();
+        btn.setAttribute('aria-label', languageNames[code]);
+    });
+
+    // text length changes section heights, so re-measure scroll triggers
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
 }
 
-function toggleLanguage() {
-    currentLang = currentLang === 'hr' ? 'en' : 'hr';
-    applyLanguage(currentLang);
-}
+document.getElementById('langSwitch').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-lang]');
+    if (!btn) return;
+    const lang = btn.dataset.lang;
+    applyLanguage(lang);
+    try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (err) { /* storage blocked */ }
+});
 
-document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+// ?lang=de in the link wins, then the visitor's last choice, then Croatian
+(function initLanguage() {
+    let saved = null;
+    try { saved = localStorage.getItem(LANG_STORAGE_KEY); } catch (err) { /* storage blocked */ }
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    const lang = [requested, saved].find(code => code && Object.prototype.hasOwnProperty.call(translations, code));
+    if (lang && lang !== 'hr') applyLanguage(lang);
+})();
 
 // ─── Premium motion: navbar, hero parallax, image drift ─────
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

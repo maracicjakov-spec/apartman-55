@@ -22,7 +22,7 @@
             <div class="logo-group">
                 <img src="img/hero.jpg" alt="Apartman 55" class="logo-img">
                 <div class="logo-text">
-                    <span class="logo-label">Ekskluzivni Smještaj ★★★</span>
+                    <span class="logo-label" data-i18n="logo.label">Ekskluzivni Smještaj ★★★</span>
                     <span class="logo-name">Apartman 55</span>
                 </div>
             </div>
@@ -35,9 +35,15 @@
                 <a href="#kontakt" class="btn-nav" data-i18n="nav.book">Rezerviraj</a>
             </div>
 
-            <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+            <div class="lang-switch" id="langSwitch" role="group" aria-label="Jezik" data-i18n-aria="aria.lang">
+                <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                <span aria-hidden="true">/</span>
+                <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+                <span aria-hidden="true">/</span>
+                <button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button>
+            </div>
 
-            <button class="menu-toggle mobile-only" id="menuBtn" aria-label="Otvori meni">
+            <button class="menu-toggle mobile-only" id="menuBtn" aria-label="Otvori izbornik" data-i18n-aria="aria.menu-open">
                 <i data-lucide="menu"></i>
             </button>
         </div>
@@ -47,7 +53,7 @@
     <div id="menuOverlay" class="menu-overlay"></div>
     <div id="mobileMenu" class="mobile-menu">
         <div class="mobile-menu-inner">
-            <button class="mobile-close" id="mobileClose"><i data-lucide="x"></i></button>
+            <button class="mobile-close" id="mobileClose" aria-label="Zatvori izbornik" data-i18n-aria="aria.menu-close"><i data-lucide="x"></i></button>
             <a href="#o-nama" data-i18n="nav.about">O nama</a>
             <a href="#galerija" data-i18n="nav.gallery">Galerija</a>
             <a href="#recenzije" data-i18n="nav.reviews">Recenzije</a>
@@ -76,7 +82,7 @@
     <section id="o-nama" class="section">
         <div class="container grid-2">
             <div class="img-container reveal reveal-left">
-                <img src="img/img1.jpg" alt="Interijer apartmana" class="about-img" loading="lazy" data-parallax="0.12">
+                <img src="img/img1.jpg" alt="Interijer apartmana" data-i18n-alt="alt.interior" class="about-img" loading="lazy" data-parallax="0.12">
             </div>
             <div class="text-content reveal reveal-right">
                 <span class="section-label" data-i18n="about.label">O nama</span>
@@ -117,7 +123,7 @@
                 <div class="feature-card">
                     <div class="feature-icon"><i data-lucide="wifi"></i></div>
                     <h4 data-i18n="feat2.h4">Brzi Wi-Fi</h4>
-                    <p data-i18n="feat2.p">Gigabitna veza za nesmetan rad ili streaming tokom cijelog boravka.</p>
+                    <p data-i18n="feat2.p">Gigabitna veza za nesmetan rad ili streaming tijekom cijelog boravka.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i data-lucide="utensils"></i></div>
@@ -318,15 +324,15 @@
                         <span data-i18n="cat.landmarks">Znamenitosti</span>
                     </div>
                     <ul class="okolica-list">
-                        <li><span class="okolica-name">Spomenik Borcima 1941&ndash;1945</span><span class="okolica-dist">850 m</span></li>
+                        <li><span class="okolica-name" data-i18n="place.monument">Spomenik Borcima 1941–1945</span><span class="okolica-dist">850 m</span></li>
                         <li><span class="okolica-name">Crekvina</span><span class="okolica-dist">4,2 km</span></li>
-                        <li><span class="okolica-name">Kapucinska crkva Lurdske Gospe</span><span class="okolica-dist">5 km</span></li>
-                        <li><span class="okolica-name">Pomorski i povijesni muzej Hrv. primorja</span><span class="okolica-dist">5 km</span></li>
-                        <li><span class="okolica-name">Gradski Toranj</span><span class="okolica-dist">5 km</span></li>
-                        <li><span class="okolica-name">Crkva svetog Vida</span><span class="okolica-dist">6 km</span></li>
-                        <li><span class="okolica-name">Crkva Gospe Trsatske</span><span class="okolica-dist">7 km</span></li>
-                        <li><span class="okolica-name">Trsatska gradina</span><span class="okolica-dist">7 km</span></li>
-                        <li><span class="okolica-name">Park Angiolina</span><span class="okolica-dist">9 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.lourdes">Kapucinska crkva Lurdske Gospe</span><span class="okolica-dist">5 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.museum">Pomorski i povijesni muzej Hrv. primorja</span><span class="okolica-dist">5 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.tower">Gradski Toranj</span><span class="okolica-dist">5 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.vitus">Crkva svetog Vida</span><span class="okolica-dist">6 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.trsatchurch">Crkva Gospe Trsatske</span><span class="okolica-dist">7 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.trsatcastle">Trsatska gradina</span><span class="okolica-dist">7 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.angiolinapark">Park Angiolina</span><span class="okolica-dist">9 km</span></li>
                     </ul>
                 </div>
 
@@ -336,9 +342,9 @@
                         <span data-i18n="cat.restaurants">Restorani i kafići</span>
                     </div>
                     <ul class="okolica-list">
-                        <li><span class="okolica-badge">Kafić</span><span class="okolica-name">Caffe Bar Kocka</span><span class="okolica-dist">400 m</span></li>
-                        <li><span class="okolica-badge">Restoran</span><span class="okolica-name">Konoba Ugor</span><span class="okolica-dist">550 m</span></li>
-                        <li><span class="okolica-badge">Restoran</span><span class="okolica-name">Morčić</span><span class="okolica-dist">700 m</span></li>
+                        <li><span class="okolica-badge" data-i18n="badge.cafe">Kafić</span><span class="okolica-name">Caffe Bar Kocka</span><span class="okolica-dist">400 m</span></li>
+                        <li><span class="okolica-badge" data-i18n="badge.restaurant">Restoran</span><span class="okolica-name">Konoba Ugor</span><span class="okolica-dist">550 m</span></li>
+                        <li><span class="okolica-badge" data-i18n="badge.restaurant">Restoran</span><span class="okolica-name">Morčić</span><span class="okolica-dist">700 m</span></li>
                     </ul>
                 </div>
 
@@ -349,8 +355,8 @@
                     </div>
                     <ul class="okolica-list">
                         <li><span class="okolica-name">Villa Angiolina</span><span class="okolica-dist">9 km</span></li>
-                        <li><span class="okolica-name">Djevojka s galebom</span><span class="okolica-dist">9 km</span></li>
-                        <li><span class="okolica-name">Stari grad u Lovranu</span><span class="okolica-dist">17 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.maiden">Djevojka s galebom</span><span class="okolica-dist">9 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.lovran">Stari grad u Lovranu</span><span class="okolica-dist">17 km</span></li>
                     </ul>
                 </div>
 
@@ -360,11 +366,11 @@
                         <span data-i18n="cat.beaches">Plaže u okolici</span>
                     </div>
                     <ul class="okolica-list">
-                        <li><span class="okolica-name">Plaža Kantrida</span><span class="okolica-dist">2,3 km</span></li>
-                        <li><span class="okolica-name">Plaža Fiumana</span><span class="okolica-dist">2,6 km</span></li>
-                        <li><span class="okolica-name">Plaža Vila Nora</span><span class="okolica-dist">2,7 km</span></li>
-                        <li><span class="okolica-name">Dječja plaža &ndash; Bolnica Kantrida</span><span class="okolica-dist">2,9 km</span></li>
-                        <li><span class="okolica-name">Plaža Bivio</span><span class="okolica-dist">3,5 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.kantrida">Plaža Kantrida</span><span class="okolica-dist">2,3 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.fiumana">Plaža Fiumana</span><span class="okolica-dist">2,6 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.nora">Plaža Vila Nora</span><span class="okolica-dist">2,7 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.childbeach">Dječja plaža – Bolnica Kantrida</span><span class="okolica-dist">2,9 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.bivio">Plaža Bivio</span><span class="okolica-dist">3,5 km</span></li>
                     </ul>
                 </div>
 
@@ -374,9 +380,9 @@
                         <span data-i18n="cat.transport">Javni prijevoz</span>
                     </div>
                     <ul class="okolica-list">
-                        <li><span class="okolica-badge">Vlak</span><span class="okolica-name">Krnjevo</span><span class="okolica-dist">2,5 km</span></li>
-                        <li><span class="okolica-badge">Vlak</span><span class="okolica-name">Rijeka</span><span class="okolica-dist">4,8 km</span></li>
-                        <li><span class="okolica-badge">Autobus</span><span class="okolica-name">Autobusni kolodvor Opatija</span><span class="okolica-dist">9 km</span></li>
+                        <li><span class="okolica-badge" data-i18n="badge.train">Vlak</span><span class="okolica-name">Krnjevo</span><span class="okolica-dist">2,5 km</span></li>
+                        <li><span class="okolica-badge" data-i18n="badge.train">Vlak</span><span class="okolica-name">Rijeka</span><span class="okolica-dist">4,8 km</span></li>
+                        <li><span class="okolica-badge" data-i18n="badge.bus">Autobus</span><span class="okolica-name" data-i18n="place.busopatija">Autobusni kolodvor Opatija</span><span class="okolica-dist">9 km</span></li>
                     </ul>
                 </div>
 
@@ -386,7 +392,7 @@
                         <span data-i18n="cat.airports">Najbliže zračne luke</span>
                     </div>
                     <ul class="okolica-list">
-                        <li><span class="okolica-name">Zračna luka Rijeka</span><span class="okolica-dist">30 km</span></li>
+                        <li><span class="okolica-name" data-i18n="place.airport">Zračna luka Rijeka</span><span class="okolica-dist">30 km</span></li>
                     </ul>
                 </div>
 
@@ -404,7 +410,7 @@
                     <p class="booking-sub" data-i18n="contact.sub">Odaberite željene datume i rezervirajte svoj boravak putem Booking.com-a.</p>
                 </div>
                 <div class="booking-actions">
-                    <a href="https://www.booking.com/hotel/hr/apartman-55.hr.html?aid=356980&label=gog235jc-10CAsoZUILYXBhcnRtYW4tNTVIJFgDaGWIAQGYATO4ARfIAQzYAQPoAQH4AQGIAgGoAgG4Apr_s88GwAIB0gIkYWVmMGYxMTgtYTk0Mi00Y2JhLWFmNWQtYmRkOTg5ZDUzZjU22AIB4AIB&sid=4172fbc46ccfca0fe8ee6f0603841e77&age=0&checkin=2026-06-01&checkout=2026-06-06&dest_id=-94414&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&soh=1&sr_order=popularity&srepoch=1777139616&srpvid=ffd57dce98900bdc&type=total&ucfs=1&#no_availability_msg" target="_blank" rel="noopener" class="btn-booking">
+                    <a href="https://www.booking.com/hotel/hr/apartman-55.hr.html?aid=356980&label=gog235jc-10CAsoZUILYXBhcnRtYW4tNTVIJFgDaGWIAQGYATO4ARfIAQzYAQPoAQH4AQGIAgGoAgG4Apr_s88GwAIB0gIkYWVmMGYxMTgtYTk0Mi00Y2JhLWFmNWQtYmRkOTg5ZDUzZjU22AIB4AIB&sid=4172fbc46ccfca0fe8ee6f0603841e77&age=0&dest_id=-94414&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&soh=1&sr_order=popularity&srepoch=1777139616&srpvid=ffd57dce98900bdc&type=total&ucfs=1&" target="_blank" rel="noopener" class="btn-booking">
                         <i data-lucide="calendar"></i>
                         <span data-i18n="contact.book">Rezerviraj preko Booking.com</span>
                     </a>
@@ -420,22 +426,22 @@
                 <img src="img/hero.jpg" alt="Apartman 55" class="footer-logo-img">
                 <span class="footer-name">Apartman 55</span>
             </div>
-            <p class="footer-address">Ul. Bože Starca Jurićeva 55 &middot; 51000 Rijeka &middot; Hrvatska</p>
-            <a href="/APARTMAN_55_CJENIK_IZMIJENJENI_DATUMI.csv" class="footer-legal" type="text/csv" download>Cjenik usluga (CSV)</a>
+            <p class="footer-address" data-i18n="footer.address">Ul. Bože Starca Jurićeva 55 · 51000 Rijeka · Hrvatska</p>
+            <a href="/APARTMAN_55_CJENIK_IZMIJENJENI_DATUMI.csv" class="footer-legal" type="text/csv" download data-i18n="footer.pricelist">Cjenik usluga (CSV)</a>
             <p class="footer-copy" data-i18n="footer.copy">© 2024 Apartman 55 Rijeka. Sva prava pridržana.</p>
         </div>
     </footer>
 
     <!-- Lightbox -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();">
+        <button class="lightbox-close" aria-label="Zatvori galeriju" data-i18n-aria="aria.lb-close" onclick="event.stopPropagation(); closeLightbox();">
             <i data-lucide="x"></i>
         </button>
-        <button class="lightbox-prev" onclick="event.stopPropagation(); lightboxNav(-1);">
+        <button class="lightbox-prev" aria-label="Prethodna fotografija" data-i18n-aria="aria.lb-prev" onclick="event.stopPropagation(); lightboxNav(-1);">
             <i data-lucide="chevron-left"></i>
         </button>
-        <img id="lightboxImg" src="" alt="Galerija" onclick="event.stopPropagation()">
-        <button class="lightbox-next" onclick="event.stopPropagation(); lightboxNav(1);">
+        <img id="lightboxImg" src="" alt="Fotografija iz galerije" data-i18n-alt="alt.gallery" onclick="event.stopPropagation()">
+        <button class="lightbox-next" aria-label="Sljedeća fotografija" data-i18n-aria="aria.lb-next" onclick="event.stopPropagation(); lightboxNav(1);">
             <i data-lucide="chevron-right"></i>
         </button>
         <div class="lightbox-counter" id="lightboxCounter" onclick="event.stopPropagation()">1 / 6</div>
